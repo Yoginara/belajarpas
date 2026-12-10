@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BelajarPas — Kuis Gaya Belajar untuk Pelajar & Mahasiswa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.35s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-800">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200/80">
+        <div class="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between">
+            <a href="#" onclick="resetToLanding()"
+                class="flex items-center gap-2 font-extrabold text-xl tracking-tight text-indigo-600">
+                <span
+                    class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-sm font-bold">BP</span>
+                <span>Belajar<span class="text-slate-900">Pas</span></span>
+            </a>
+            <button onclick="startQuiz()"
+                class="text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-full transition shadow-sm">
+                Mulai Kuis
+            </button>
+        </div>
+    </header>
+
+    <main class="max-w-3xl mx-auto px-4 py-8 md:py-12">
+
+        <!-- ==================== VIEW 1: LANDING PAGE (BAGIAN 3B) ==================== -->
+        <section id="landing-view" class="fade-in space-y-12">
+
+            <!-- Hero Section -->
+            <div class="bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-slate-200/70 text-center space-y-6">
+                <span
+                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100">
+                    ✨ Gratis • Hanya 2 Menit • Khusus SMA & Mahasiswa
+                </span>
+                <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 leading-tight">
+                    Sudah Belajar Berjam-jam, Tapi Materi Masih Susah Nempel?
+                </h1>
+                <p class="text-base md:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+                    Bukan karena kamu kurang pintar—bisa jadi cara belajarmu belum cocok dengan gaya alami otakmu.
+                    Temukan tipe belajar dominanmu (<strong class="text-slate-800">Visual, Auditori, atau
+                        Kinestetik</strong>) lengkap dengan tips praktisnya!
+                </p>
+                <div class="pt-2">
+                    <button onclick="startQuiz()"
+                        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-base md:text-lg px-8 py-4 rounded-2xl shadow-lg shadow-indigo-200 transition">
+                        <span>Cek Gaya Belajarku Sekarang</span>
+                        <span>→</span>
+                    </button>
+                    <p class="text-xs text-slate-400 mt-3">8 pertanyaan singkat • Tanpa perlu bikin akun</p>
+                </div>
+            </div>
+
+            <!-- Masalah yang Diselesaikan -->
+            <div class="space-y-4">
+                <h2 class="text-xl md:text-2xl font-bold text-slate-900 text-center">Pernah Mengalami Hal Ini Saat
+                    Belajar?</h2>
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200/70 shadow-sm">
+                        <div class="text-2xl mb-2">😴</div>
+                        <h3 class="font-bold text-slate-900 mb-1">Cepat Mengantuk</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Baru baca 2 halaman buku teks atau slide
+                            materi kuliah, mata sudah terasa berat dan fokus buyar.</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200/70 shadow-sm">
+                        <div class="text-2xl mb-2">🤯</div>
+                        <h3 class="font-bold text-slate-900 mb-1">Gampang Lupa Pas Ujian</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Sudah mencatat panjang lebar atau dengar
+                            penjelasan guru/dosen, tapi mendadak blank saat mengerjakan soal.</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200/70 shadow-sm">
+                        <div class="text-2xl mb-2">⏳</div>
+                        <h3 class="font-bold text-slate-900 mb-1">Salah Strategi Belajar</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Ikut-ikutan cara belajar teman, padahal cara
+                            otakmu menyerap informasi ternyata berbeda total.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manfaat -->
+            <div class="bg-indigo-900 text-white rounded-3xl p-6 md:p-8 space-y-5">
+                <h2 class="text-xl md:text-2xl font-bold">Apa yang Kamu Dapatkan di BelajarPas?</h2>
+                <ul class="space-y-3 text-sm md:text-base text-indigo-100">
+                    <li class="flex items-start gap-3">
+                        <span
+                            class="bg-indigo-500/40 text-white rounded-full w-6 h-6 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">✓</span>
+                        <span><strong class="text-white">Peta Gaya Belajar Dominan:</strong> Ketahui apakah kamu lebih
+                            kuat di Visual, Auditori, atau Kinestetik berdasarkan kebiasaan belajarmu.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span
+                            class="bg-indigo-500/40 text-white rounded-full w-6 h-6 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">✓</span>
+                        <span><strong class="text-white">Tips Belajar Langsung Praktik:</strong> Rekomendasi cara
+                            mencatat, menghafal, dan persiapan ujian yang paling pas dengan tipemu.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span
+                            class="bg-indigo-500/40 text-white rounded-full w-6 h-6 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">✓</span>
+                        <span><strong class="text-white">Belajar Lebih Singkat & Efektif:</strong> Tidak lagi buang
+                            waktu dengan metode yang tidak cocok untukmu.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Cara Kerja -->
+            <div class="space-y-4">
+                <h2 class="text-xl md:text-2xl font-bold text-slate-900 text-center">Cara Kerjanya Simpel Banget</h2>
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200/70">
+                        <span
+                            class="inline-block text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-md mb-2">Langkah
+                            1</span>
+                        <h3 class="font-bold text-slate-900 mb-1">Jawab 8 Pertanyaan</h3>
+                        <p class="text-sm text-slate-600">Pilih situasi belajar yang paling mirip dengan keseharianmu.
+                        </p>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200/70">
+                        <span
+                            class="inline-block text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-md mb-2">Langkah
+                            2</span>
+                        <h3 class="font-bold text-slate-900 mb-1">Isi Nama & Email</h3>
+                        <p class="text-sm text-slate-600">Masukkan nama dan email untuk membuka ringkasan hasilmu.</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200/70">
+                        <span
+                            class="inline-block text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-md mb-2">Langkah
+                            3</span>
+                        <h3 class="font-bold text-slate-900 mb-1">Lihat Hasil & Tips</h3>
+                        <p class="text-sm text-slate-600">Langsung dapatkan profil gaya belajar dan panduan praktiknya.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Final CTA -->
+            <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200/70 text-center space-y-4">
+                <h2 class="text-xl md:text-2xl font-bold text-slate-900">Siap Kenali Cara Belajarmu Sendiri?</h2>
+                <p class="text-sm md:text-base text-slate-600">Mulai sekarang dan temukan trik belajar yang bikin materi
+                    lebih cepat paham.</p>
+                <button onclick="startQuiz()"
+                    class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-8 py-4 rounded-2xl shadow-md transition">
+                    Mulai Tes Gaya Belajar (8 Soal)
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 2: KUIS 8 PERTANYAAN (BAGIAN 3A) ==================== -->
+        <section id="quiz-view" class="hidden fade-in">
+            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-slate-200/80 space-y-6">
+                <!-- Progress Header -->
+                <div class="space-y-2">
+                    <div class="flex justify-between text-xs font-semibold text-slate-500">
+                        <span id="question-counter">Pertanyaan 1 dari 8</span>
+                        <span id="progress-percent">12%</span>
+                    </div>
+                    <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="bg-indigo-600 h-full transition-all duration-300"
+                            style="width: 12.5%"></div>
+                    </div>
+                </div>
+
+                <!-- Question Text -->
+                <div class="pt-2">
+                    <h2 id="question-text" class="text-xl md:text-2xl font-bold text-slate-900 leading-snug"></h2>
+                </div>
+
+                <!-- Options -->
+                <div id="options-container" class="space-y-3"></div>
+
+                <!-- Navigation -->
+                <div class="pt-4 flex items-center justify-between border-t border-slate-100">
+                    <button id="prev-btn" onclick="prevQuestion()"
+                        class="text-sm font-semibold text-slate-500 hover:text-slate-800 px-3 py-2 rounded-lg disabled:opacity-30">
+                        ← Sebelumnya
+                    </button>
+                    <span class="text-xs text-slate-400">Pilih salah satu jawaban</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 3: FORM NAMA & EMAIL (LEAD GATE) ==================== -->
+        <section id="lead-view" class="hidden fade-in">
+            <div
+                class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-slate-200/80 max-w-lg mx-auto space-y-6">
+                <div class="text-center space-y-2">
+                    <div
+                        class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-2xl">
+                        🎉</div>
+                    <h2 class="text-2xl font-extrabold text-slate-900">8 Pertanyaan Selesai!</h2>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Satu langkah lagi! Masukkan nama dan email kamu di bawah ini untuk melihat hasil gaya belajar
+                        lengkap beserta tips praktiknya.
+                    </p>
+                </div>
+
+                <form id="lead-form" onsubmit="submitLead(event)" class="space-y-4">
+                    <div>
+                        <label for="user-name" class="block text-sm font-semibold text-slate-700 mb-1.5">Nama Lengkap /
+                            Panggilan</label>
+                        <input type="text" id="user-name" required minlength="2" placeholder="Contoh: Raka Pratama"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-base" />
+                    </div>
+                    <div>
+                        <label for="user-email" class="block text-sm font-semibold text-slate-700 mb-1.5">Alamat
+                            Email</label>
+                        <input type="email" id="user-email" required placeholder="Contoh: raka@gmail.com"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-base" />
+                    </div>
+                    <button type="submit"
+                        class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 rounded-2xl shadow-md transition text-base">
+                        Lihat Hasil Gaya Belajarku →
+                    </button>
+                    <p class="text-[11px] text-center text-slate-400">
+                        *Simulasi produk BelajarPas: data hanya diproses di browser untuk menampilkan hasil personalmu.
+                    </p>
+                </form>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 4: HASIL GAYA BELAJAR & TIPS ==================== -->
+        <section id="result-view" class="hidden fade-in space-y-6">
+            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-slate-200/80 space-y-6">
+                <div class="text-center space-y-2 border-b border-slate-100 pb-6">
+                    <p class="text-sm font-semibold text-indigo-600">Halo, <span id="result-username">Sobat
+                            Belajar</span>!</p>
+                    <p class="text-xs uppercase tracking-wider text-slate-400 font-bold">Gaya Belajar Dominan Kamu
+                        Adalah</p>
+                    <div id="result-badge"
+                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-indigo-50 text-indigo-700 text-2xl md:text-3xl font-extrabold mt-1">
+                        👀 Tipe Visual
+                    </div>
+                    <p id="result-desc"
+                        class="text-sm md:text-base text-slate-600 max-w-xl mx-auto pt-2 leading-relaxed"></p>
+                </div>
+
+                <!-- Score Breakdown -->
+                <div class="space-y-3">
+                    <h3 class="text-sm font-bold text-slate-800">Komposisi Skor Kamu (Dari 8 Pertanyaan):</h3>
+                    <div id="score-bars" class="space-y-2.5 text-sm"></div>
+                </div>
+
+                <!-- Practical Tips -->
+                <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/70 space-y-3">
+                    <h3 class="font-bold text-slate-900 flex items-center gap-2">
+                        <span>💡</span>
+                        <span id="tips-title">4 Tips Belajar Biar Makin Maksimal:</span>
+                    </h3>
+                    <ul id="tips-list" class="space-y-2.5 text-sm text-slate-700"></ul>
+                </div>
+
+                <!-- Actions -->
+                <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                    <button onclick="copyResult()" id="copy-btn"
+                        class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 px-5 rounded-xl transition text-sm">
+                        Salin Hasil & Tips
+                    </button>
+                    <button onclick="restartQuiz()"
+                        class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3.5 px-5 rounded-xl transition text-sm">
+                        Ulangi Kuis
+                    </button>
+                </div>
+            </div>
+
+            <!-- Simulasi Tracking Debug Panel (Khusus Review Rekruter) -->
+            <div class="bg-slate-900 text-slate-300 rounded-2xl p-4 text-xs font-mono space-y-1.5">
+                <div class="text-emerald-400 font-bold">[Simulasi Tracking Log — Meta Pixel & UTM]</div>
+                <div id="tracking-utm-info">UTM Terdeteksi: organic / direct</div>
+                <div id="tracking-events-info">Events Terkirim: PageView</div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="max-w-3xl mx-auto px-4 py-8 text-center text-xs text-slate-400">
+        BelajarPas — Prototipe Produk Edukasi Digital (Kuis Gaya Belajar)
+    </footer>
+
+    <script>
+        // 1. Data 8 Pertanyaan Kuis Gaya Belajar (V = Visual, A = Auditori, K = Kinestetik)
+        const questions = [
+            {
+                q: "Saat guru atau dosen menjelaskan materi baru yang cukup rumit, cara apa yang bikin kamu paling cepat paham?",
+                options: [
+                    { text: "Melihat diagram, bagan, slide bergambar, atau ilustrasi di papan tulis.", type: "V" },
+                    { text: "Mendengarkan penjelasan lisan atau diskusi tanya-jawab secara langsung.", type: "A" },
+                    { text: "Langsung mencoba mengerjakan contoh soal atau mempraktikkannya sendiri.", type: "K" }
+                ]
+            },
+            {
+                q: "Ketika kamu harus menghafal materi untuk ujian besok, kebiasaan apa yang paling sering kamu lakukan?",
+                options: [
+                    { text: "Membaca ulang catatan sambil menandai poin penting dengan stabilo warna-warni.", type: "V" },
+                    { text: "Membaca materi dengan suara pelan/keras atau menjelaskannya ulang seperti sedang ngobrol.", type: "A" },
+                    { text: "Menulis ulang ringkasan di kertas sambil jalan-jalan kecil atau menggerakkan tangan.", type: "K" }
+                ]
+            },
+            {
+                q: "Kalau baru membeli gadget atau menginstal aplikasi baru, apa yang pertama kali kamu lakukan?",
+                options: [
+                    { text: "Melihat tampilan ikon, menu visual, atau menonton video tutorial singkatnya.", type: "V" },
+                    { text: "Bertanya ke teman yang sudah pernah pakai atau mendengarkan ulasannya.", type: "A" },
+                    { text: "Langsung pencet-pencet dan eksplorasi fitur-fiturnya sendiri tanpa baca panduan.", type: "K" }
+                ]
+            },
+            {
+                q: "Suasana seperti apa yang paling bikin fokus belajarmu terganggu?",
+                options: [
+                    { text: "Meja belajar yang berantakan atau tampilan catatan yang penuh tulisan rapat tanpa spasi.", type: "V" },
+                    { text: "Suara bising orang mengobrol atau suara notifikasi yang berbunyi terus-menerus.", type: "A" },
+                    { text: "Harus duduk diam terlalu lama di satu posisi tanpa jeda bergerak.", type: "K" }
+                ]
+            },
+            {
+                q: "Saat menjelaskan rute jalan menuju suatu tempat ke temanmu, kamu cenderung...",
+                options: [
+                    { text: "Menggambarkan denah sederhana atau mengirim tangkapan layar peta.", type: "V" },
+                    { text: "Menjelaskan patokan jalan lewat telepon atau voice note secara runtut.", type: "A" },
+                    { text: "Mengajak jalan bareng atau memeragakan arah belok dengan gerakan tangan.", type: "K" }
+                ]
+            },
+            {
+                q: "Di waktu luang untuk melepas penat setelah belajar, aktivitas mana yang paling kamu nikmati?",
+                options: [
+                    { text: "Menonton film/series, scroll konten visual, atau membaca komik/artikel.", type: "V" },
+                    { text: "Mendengarkan musik, podcast, atau mengobrol santai dengan teman.", type: "A" },
+                    { text: "Berolahraga, main game yang butuh gerak cepat, atau membuat kerajinan/masak.", type: "K" }
+                ]
+            },
+            {
+                q: "Ketika mengingat kembali kenangan atau peristiwa penting, apa yang pertama muncul di pikiranmu?",
+                options: [
+                    { text: "Wajah orang-orangnya, warna pakaian, atau gambaran suasana tempatnya.", type: "V" },
+                    { text: "Percakapan yang terjadi, nada suara, atau lagu yang sedang diputar saat itu.", type: "A" },
+                    { text: "Perasaan atau aktivitas fisik yang sedang kamu lakukan pada momen itu.", type: "K" }
+                ]
+            },
+            {
+                q: "Kalau diminta mengerjakan tugas kelompok kuliah atau sekolah, peran apa yang paling kamu suka?",
+                options: [
+                    { text: "Mendesain slide presentasi, membuat infografis, atau merapikan tata letak laporan.", type: "V" },
+                    { text: "Menjadi juru bicara presentasi atau moderator diskusi kelompok.", type: "A" },
+                    { text: "Membuat prototipe, melakukan riset lapangan, atau menyusun alat peraga.", type: "K" }
+                ]
+            }
+        ];
+
+        // 2. Profil Hasil & Tips Praktis
+        const profiles = {
+            V: {
+                badge: "👀 Tipe Visual",
+                name: "Visual",
+                desc: "Kamu menyerap informasi paling cepat melalui penglihatan. Otakmu sangat peka terhadap warna, tata letak, grafik, dan gambaran besar suatu konsep.",
+                tips: [
+                    "Gunakan metode catatan Mind Mapping atau Cornell Notes dengan kode warna berbeda untuk judul, definisi, dan contoh.",
+                    "Ubah materi hafalan yang panjang menjadi tabel perbandingan, diagram alur, atau kartu flashcard bergambar.",
+                    "Tonton video pembelajaran berilustrasi sebelum membaca buku teks yang padat tulisan.",
+                    "Rapikan area meja belajar agar bebas dari gangguan visual sebelum mulai fokus."
+                ]
+            },
+            A: {
+                badge: "🎧 Tipe Auditori",
+                name: "Auditori",
+                desc: "Kamu memahami dan mengingat informasi paling kuat melalui pendengaran dan diskusi. Penjelasan lisan serta ritme suara membantumu mengunci ingatan.",
+                tips: [
+                    "Gunakan teknik Feynman: jelaskan kembali materi yang baru dipelajari dengan suaramu sendiri seolah sedang mengajar teman.",
+                    "Rekam ringkasan materi penting dengan suaramu di HP, lalu dengarkan ulang saat sedang di perjalanan.",
+                    "Ikuti kelompok belajar atau diskusi tanya-jawab aktif saat membahas materi yang sulit.",
+                    "Baca soal ujian atau instruksi tugas dengan suara pelan (gumam) agar lebih mudah dicerna."
+                ]
+            },
+            K: {
+                badge: "⚡ Tipe Kinestetik",
+                name: "Kinestetik",
+                desc: "Kamu belajar paling efektif melalui praktik langsung, gerakan fisik, dan pengalaman nyata. Terlalu lama hanya membaca atau mendengar membuatmu cepat jenuh.",
+                tips: [
+                    "Terapkan teknik Pomodoro (25 menit belajar fokus, 5 menit berdiri/peregangan) agar tubuh tetap segar.",
+                    "Perbanyak latihan soal langsung, studi kasus, atau simulasi praktik daripada sekadar membaca teori berulang kali.",
+                    "Gunakan objek nyata, coret-coretan kertas, atau gerakan tangan saat menghafal urutan konsep.",
+                    "Belajar sambil berjalan pelan di kamar saat mengulang hafalan sering kali jauh lebih efektif untukmu."
+                ]
+            }
+        };
+
+        // State Aplikasi & Simulasi Tracking
+        let currentIndex = 0;
+        let answers = new Array(questions.length).fill(null);
+        let firedEvents = [];
+
+        function trackEvent(eventName, detail = {}) {
+            firedEvents.push(eventName);
+            console.log(`[Meta Pixel Simulation] Event: ${eventName}`, detail);
+            const el = document.getElementById("tracking-events-info");
+            if (el) el.textContent = `Events Terkirim: ${firedEvents.join(" → ")}`;
+        }
+
+        function parseUTM() {
+            const params = new URLSearchParams(window.location.search);
+            const source = params.get("utm_source") || "direct";
+            const medium = params.get("utm_medium") || "none";
+            const campaign = params.get("utm_campaign") || "belajarpas_default";
+            const info = `source=${source} | medium=${medium} | campaign=${campaign}`;
+            console.log("[UTM Simulation]", info);
+            const el = document.getElementById("tracking-utm-info");
+            if (el) el.textContent = `UTM Terdeteksi: ${info}`;
+        }
+
+        // Inisialisasi saat halaman dimuat
+        window.addEventListener("DOMContentLoaded", () => {
+            parseUTM();
+            trackEvent("PageView", { page: "LandingPage" });
+        });
+
+        function switchView(viewId) {
+            ["landing-view", "quiz-view", "lead-view", "result-view"].forEach(id => {
+                document.getElementById(id).classList.add("hidden");
+            });
+            document.getElementById(viewId).classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function startQuiz() {
+            currentIndex = 0;
+            answers = new Array(questions.length).fill(null);
+            trackEvent("ViewContent", { content_name: "Mulai Kuis BelajarPas" });
+            switchView("quiz-view");
+            renderQuestion();
+        }
+
+        function resetToLanding() {
+            switchView("landing-view");
+        }
+
+        function renderQuestion() {
+            const item = questions[currentIndex];
+            const progress = Math.round(((currentIndex + 1) / questions.length) * 100);
+
+            document.getElementById("question-counter").textContent = `Pertanyaan ${currentIndex + 1} dari ${questions.length}`;
+            document.getElementById("progress-percent").textContent = `${progress}%`;
+            document.getElementById("progress-bar").style.width = `${progress}%`;
+            document.getElementById("question-text").textContent = item.q;
+            document.getElementById("prev-btn").disabled = currentIndex === 0;
+
+            const container = document.getElementById("options-container");
+            container.innerHTML = "";
+
+            item.options.forEach((opt) => {
+                const isSelected = answers[currentIndex] === opt.type;
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = `w-full text-left p-4 rounded-2xl border-2 transition flex items-start gap-3 ${isSelected
+                        ? "border-indigo-600 bg-indigo-50/70 text-indigo-950 font-semibold"
+                        : "border-slate-200 hover:border-indigo-300 hover:bg-slate-50 text-slate-700"
+                    }`;
+                btn.innerHTML = `
+          <span class="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 mt-0.5 ${isSelected ? "border-indigo-600 bg-indigo-600 text-white" : "border-slate-300"
+                    }">
+            ${isSelected ? '<span class="w-2 h-2 bg-white rounded-full"></span>' : ""}
+          </span>
+          <span class="text-sm md:text-base leading-snug">${opt.text}</span>
+        `;
+                btn.onclick = () => selectOption(opt.type);
+                container.appendChild(btn);
+            });
+        }
+
+        function selectOption(type) {
+            answers[currentIndex] = type;
+            if (currentIndex < questions.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                switchView("lead-view");
+            }
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderQuestion();
+            }
+        }
+
+        function submitLead(e) {
+            e.preventDefault();
+            const name = document.getElementById("user-name").value.trim();
+            const email = document.getElementById("user-email").value.trim();
+
+            trackEvent("Lead", { user_name: name, has_email: Boolean(email) });
+            showResult(name);
+        }
+
+        function showResult(userName) {
+            const counts = { V: 0, A: 0, K: 0 };
+            answers.forEach(ans => {
+                if (ans && counts[ans] !== undefined) counts[ans]++;
+            });
+
+            // Tentukan tipe dominan
+            let dominant = "V";
+            if (counts.A > counts[dominant]) dominant = "A";
+            if (counts.K > counts[dominant]) dominant = "K";
+
+            const profile = profiles[dominant];
+            document.getElementById("result-username").textContent = userName || "Sobat Belajar";
+            document.getElementById("result-badge").textContent = profile.badge;
+            document.getElementById("result-desc").textContent = profile.desc;
+            document.getElementById("tips-title").textContent = `4 Tips Belajar Khusus Tipe ${profile.name}:`;
+
+            // Render Bar Skor
+            const scoreContainer = document.getElementById("score-bars");
+            const labels = [
+                { key: "V", label: "Visual (Melihat & Gambar)", color: "bg-indigo-600" },
+                { key: "A", label: "Auditori (Mendengar & Diskusi)", color: "bg-sky-500" },
+                { key: "K", label: "Kinestetik (Praktik & Gerak)", color: "bg-emerald-500" }
+            ];
+            scoreContainer.innerHTML = labels.map(item => {
+                const pct = Math.round((counts[item.key] / questions.length) * 100);
+                return `
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1">
+              <span>${item.label}</span>
+              <span>${counts[item.key]}/8 (${pct}%)</span>
+            </div>
+            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+              <div class="${item.color} h-full" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+            }).join("");
+
+            // Render Tips
+            const tipsList = document.getElementById("tips-list");
+            tipsList.innerHTML = profile.tips.map(tip => `
+        <li class="flex items-start gap-2.5">
+          <span class="text-indigo-600 font-bold">•</span>
+          <span>${tip}</span>
+        </li>
+      `).join("");
+
+            trackEvent("CompleteRegistration", { result_type: profile.name });
+            switchView("result-view");
+        }
+
+        function copyResult() {
+            const name = document.getElementById("result-username").textContent;
+            const badge = document.getElementById("result-badge").textContent;
+            const desc = document.getElementById("result-desc").textContent;
+            const tips = Array.from(document.querySelectorAll("#tips-list li span:last-child"))
+                .map((el, i) => `${i + 1}. ${el.textContent}`)
+                .join("\n");
+
+            const text = `Hasil Tes Gaya Belajar BelajarPas (${name}):\n${badge}\n${desc}\n\nTips Belajar:\n${tips}`;
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = document.getElementById("copy-btn");
+                btn.textContent = "Tersalin ke Clipboard! ✓";
+                setTimeout(() => { btn.textContent = "Salin Hasil & Tips"; }, 2500);
+            });
+        }
+
+        function restartQuiz() {
+            startQuiz();
+        }
+    </script>
+</body>
+
+</html>
